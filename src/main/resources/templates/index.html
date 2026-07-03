@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<h1>🍔 Food Ordering System</h1>
+
+<div class="food-item">
+    <h2>Burger - ₹120</h2>
+
+    <button onclick="addToCart('Burger', 120)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-item">
+    <h2>Pizza - ₹250</h2>
+
+    <button onclick="addToCart('Pizza', 250)">
+        Add to Cart
+    </button>
+</div>
+
+<div class="food-item">
+    <h2>Fries - ₹80</h2>
+
+    <button onclick="addToCart('Fries', 80)">
+        Add to Cart
+    </button>
+</div>
+
+<hr>
+
+<h2>🛒 Cart</h2>
+
+<ul id="cartList"></ul>
+
+<h3 id="totalPrice">
+    Total: ₹0
+</h3>
+
+<button onclick="placeOrders()">
+    Place Order
+</button>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(food, price) {
+
+    cart.push({
+        foodName: food,
+        price: price
+    });
+
+    let list = document.getElementById("cartList");
+
+    let item = document.createElement("li");
+
+    item.innerText = food + " - ₹" + price;
+
+    list.appendChild(item);
+
+    total += price;
+
+    document.getElementById("totalPrice").innerText =
+        "Total: ₹" + total;
+}
+
+function placeOrders() {
+
+    cart.forEach(order => {
+
+        fetch("http://localhost:8081/api/order", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(order)
+
+        })
+
+        .then(response => response.text())
+
+        .then(data => {
+            console.log(data);
+        });
+
+    });
+
+    alert("All orders placed successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
